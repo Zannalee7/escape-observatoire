@@ -100,23 +100,23 @@ function openObject(id){
   ({p1,p2,p3,p4,p5})[id]();
 }
 
-/* ---------- P1 : l'armoire à bocaux (tri) ---------- */
+/* ---------- P1 : l'armoire à bocaux (tri des concepts) ---------- */
 function p1(){
   const cards=shuffle([
-    {id:"a",n:"Une mutation rend, par hasard, une bactérie résistante à la pénicilline.",z:"va"},
-    {id:"b",n:"Quelques amarantes possèdent des dizaines de copies du gène de l’EPSPS.",z:"va"},
-    {id:"c",n:"Un nouveau variant du virus porte une protéine Spike modifiée.",z:"va"},
-    {id:"d",n:"Du glyphosate est pulvérisé plusieurs fois par an sur les mêmes champs.",z:"pr"},
-    {id:"e",n:"Une grande partie de la population humaine est vaccinée ou déjà immunisée.",z:"pr"},
-    {id:"f",n:"Un patient reçoit un traitement antibiotique.",z:"pr"},
-    {id:"g",n:"Omicron devient majoritaire dans le monde en quelques semaines.",z:"re"},
-    {id:"h",n:"Les amarantes résistantes envahissent les champs de cinq États.",z:"re"},
-    {id:"i",n:"Les bactéries fabriquent une résistance pour se protéger de l’antibiotique.",z:"fi"},
-    {id:"j",n:"L’œil s’est perfectionné afin de mieux voir.",z:"fi"},
-    {id:"k",n:"Le virus mute exprès pour échapper aux vaccins.",z:"fi"},
+    {id:"a",n:"Les mutations apparaissent sans aucun lien avec les besoins de l’organisme.",z:"va"},
+    {id:"b",n:"Dans une population, les individus ne sont pas tous génétiquement identiques.",z:"va"},
+    {id:"c",n:"Une nouvelle version d’un gène apparaît lors d’une erreur de copie de l’ADN.",z:"va"},
+    {id:"d",n:"Les individus porteurs d’un caractère avantageux dans leur milieu laissent plus de descendants.",z:"se"},
+    {id:"e",n:"Le milieu trie les variations qui existent déjà.",z:"se"},
+    {id:"f",n:"Au fil des générations, la fréquence d’un caractère avantageux augmente.",z:"se"},
+    {id:"g",n:"Une structure se construit à partir de celle héritée des ancêtres, jamais à partir de rien.",z:"hi"},
+    {id:"h",n:"Un événement imprévisible (catastrophe, isolement) peut changer le devenir d’une population.",z:"hi"},
+    {id:"i",n:"Rejouée depuis le début, l’histoire du vivant ne donnerait pas le même résultat.",z:"hi"},
+    {id:"j",n:"Un caractère peut être avantageux pour une fonction et désavantageux pour une autre.",z:"co"},
+    {id:"k",n:"Un organe n’est pas parfait : il fonctionne « assez bien » malgré des contraintes opposées.",z:"co"},
   ]);
-  const zones=[["va","Variation apparue au hasard","z1"],["pr","Pression de sélection","z2"],["re","Résultat de la sélection naturelle","z3"],["fi","Explication finaliste : à rejeter","z4"]];
-  const el=sheet(`<h2>L’armoire à bocaux</h2><p class="lead">Le naturaliste classait ses fiches dans quatre bocaux, mais elles sont tombées. Range chaque fiche dans le bon bocal (glisse-la, ou clique sur la fiche puis sur le bocal).</p>
+  const zones=[["va","Hasard et variation","z1"],["se","Sélection naturelle","z2"],["hi","Histoire évolutive et contingence","z3"],["co","Compromis","z4"]];
+  const el=sheet(`<h2>L’armoire à bocaux</h2><p class="lead">Le naturaliste classait ses idées dans quatre bocaux, un par grand concept de l’évolution. Les fiches sont tombées : range chacune dans le bon bocal (glisse-la, ou clique sur la fiche puis sur le bocal).</p>
   <div class="p1"><div class="cards" id="cards">${cards.map(c=>`<div class="rc" draggable="true" data-id="${c.id}"><span>${c.n}</span></div>`).join("")}</div>
   <div class="zones">${zones.map(z=>`<div class="zone ${z[2]}" data-z="${z[0]}"><h4>${z[1]}</h4></div>`).join("")}</div></div>
   <div class="bar"></div><div class="fb"></div>`);
@@ -136,90 +136,110 @@ function p1(){
     z.ondragover=e=>{e.preventDefault();z.classList.add("over");};z.ondragleave=()=>z.classList.remove("over");
     z.ondrop=e=>{e.preventDefault();z.classList.remove("over");place(e.dataTransfer.getData("text"),z);};
   });
-  addHints(el,"p1",["Une explication finaliste donne un but ou une intention à l’être vivant (« pour », « afin de », « exprès »).","La pression de sélection vient de l’environnement ou d’une pratique humaine ; le résultat, c’est ce qui devient fréquent ensuite."]);
+  addHints(el,"p1",["Hasard : ce qui crée les différences. Sélection : ce qui les trie.","La contingence, c’est le rôle de l’imprévu et de l’héritage du passé ; le compromis, c’est un équilibre entre avantages et inconvénients."]);
 }
 
 /* ---------- P2 : les dossiers (vrai / faux) ---------- */
 function p2(){
-  const T=[["L’antibiotique provoque les mutations qui rendent les bactéries résistantes.",false],
-  ["Des staphylocoques résistants à la pénicilline ont été observés avant sa mise sur le marché.",true],
-  ["Chez les vertébrés, la tache aveugle existe parce que les fibres nerveuses passent devant la rétine.",true],
-  ["Une structure anatomique imparfaite prouve que l’évolution n’a pas eu lieu.",false],
-  ["Une population de clones ne peut pas évoluer par sélection naturelle.",true],
-  ["Plus on utilise un antibiotique, plus la pression de sélection en faveur des bactéries résistantes est forte.",true],
-  ["Un herbicide rend les plantes résistantes en modifiant leur ADN.",false],
-  ["La sélection naturelle transforme un individu au cours de sa vie.",false]];
+  const T=[["L’évolution a un but : produire des êtres vivants de plus en plus parfaits.",false],
+  ["C’est la population qui évolue au fil des générations, pas l’individu au cours de sa vie.",true],
+  ["Un caractère acquis au cours de la vie, comme les muscles d’un sportif, se transmet aux descendants.",false],
+  ["Une variation n’est avantageuse que dans un milieu donné.",true],
+  ["Certaines structures anatomiques s’expliquent mieux par l’histoire évolutive que par leur fonction.",true],
+  ["La sélection naturelle crée les variations dont l’organisme a besoin.",false],
+  ["Chez des êtres vivants qui se reproduisent très vite, l’évolution peut s’observer en quelques années.",true],
+  ["Un organe imparfait est une erreur de la nature qui finira forcément par être corrigée.",false]];
   const ans=T.map(()=>null);
-  const el=sheet(`<h2>Les dossiers du naturaliste</h2><p class="lead">Huit conclusions d’élèves ont été retrouvées dans les dossiers. Certaines sont fausses. Juge chacune d’elles.</p>
+  const el=sheet(`<h2>Les dossiers du naturaliste</h2><p class="lead">Huit idées reçues ou vraies conclusions ont été retrouvées dans les dossiers. Juge chacune d’elles.</p>
   <ul class="wit" style="padding:0;margin:0">${T.map((t,i)=>`<li><div class="t">${t[0]}</div><div class="tog" data-i="${i}"><button class="v">Vrai</button><button class="f">Faux</button></div></li>`).join("")}</ul>
   <div class="bar"><button class="btn go" id="chk">Valider</button></div><div class="fb"></div>`);
   el.querySelectorAll(".tog").forEach(t=>{const i=+t.dataset.i;t.querySelectorAll("button").forEach(b=>b.onclick=()=>{ans[i]=b.classList.contains("v");t.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");});});
   el.querySelector("#chk").onclick=()=>{
-    if(ans.includes(null))return fb(el,"Toutes les conclusions n’ont pas encore été jugées.",false);
+    if(ans.includes(null))return fb(el,"Toutes les idées n’ont pas encore été jugées.",false);
     const n=ans.filter((a,i)=>a===T[i][1]).length;
-    if(n===T.length)solve("p2",el);else fb(el,n+" jugement(s) correct(s) sur 8. Relis chaque conclusion.",false);
+    if(n===T.length)solve("p2",el);else fb(el,n+" jugement(s) correct(s) sur 8. Relis chaque idée.",false);
   };
-  addHints(el,"p2",["Il y a exactement quatre conclusions fausses.","Les mutations apparaissent au hasard : le milieu ne les provoque pas, il les trie. Et la sélection agit sur des populations, au fil des générations."]);
+  addHints(el,"p2",["Il y a exactement quatre idées fausses.","Méfie-toi des phrases qui donnent un but à l’évolution ou qui font hériter de ce qu’on a acquis pendant sa vie."]);
 }
 
-/* ---------- P3 : le panneau (ordre du raisonnement, cas inédit) ---------- */
+/* ---------- P3 : le panneau (le mécanisme général à ordonner) ---------- */
 function p3(){
-  const E=["Dans une tumeur, les cellules se divisent beaucoup : des mutations apparaissent au hasard.",
-  "Avant tout traitement, quelques cellules portent déjà une mutation qui les rend résistantes au médicament.",
-  "La chimiothérapie détruit les cellules sensibles.",
-  "Les cellules résistantes survivent et continuent de se diviser.",
-  "La tumeur réapparaît, formée surtout de cellules résistantes : il faut changer de traitement."];
-  let order=[3,0,4,2,1];
-  const el=sheet(`<h2>Le panneau de liège</h2><p class="lead">Un cas jamais vu en cours : chez certains patients, un cancer revient après une chimiothérapie et ne répond plus au médicament. Le naturaliste a épinglé son raisonnement, mais les fiches sont dans le désordre. Remets-les dans l’ordre logique.</p>
+  const E=["Lors de la réplication de l’ADN, des mutations apparaissent au hasard.",
+  "Les individus d’une population présentent donc des variations héréditaires.",
+  "Le milieu exerce une pression de sélection sur ces individus.",
+  "Ceux qui portent une variation avantageuse dans ce milieu survivent et se reproduisent davantage.",
+  "Ils transmettent cette variation à leurs descendants.",
+  "Au fil des générations, la fréquence de cette variation augmente : la population évolue."];
+  let order=[3,5,0,4,2,1];
+  const el=sheet(`<h2>Le panneau de liège</h2><p class="lead">Le naturaliste a épinglé le mécanisme général de l’évolution, valable pour tous les êtres vivants. Les fiches sont dans le désordre : remets-les dans l’ordre logique.</p>
   <ul class="ord" id="ord"></ul><div class="bar"><button class="btn go" id="chk">Valider l’ordre</button></div><div class="fb"></div>`);
   const draw=()=>{el.querySelector("#ord").innerHTML=order.map((k,i)=>`<li><div class="arr"><button data-m="-1" data-i="${i}" aria-label="Monter">▲</button><button data-m="1" data-i="${i}" aria-label="Descendre">▼</button></div><div>${E[k]}</div></li>`).join("");
     el.querySelectorAll(".arr button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+ +b.dataset.m;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];draw();});};
   draw();
   el.querySelector("#chk").onclick=()=>{
     if(order.every((k,i)=>k===i)){el.querySelector("#ord").innerHTML=order.map((k,i)=>`<li><div><span class="yr">${i+1}</span></div><div>${E[k]}</div></li>`).join("");solve("p3",el);}
-    else fb(el,order.filter((k,i)=>k===i).length+" fiche(s) sur 5 à la bonne place.",false);
+    else fb(el,order.filter((k,i)=>k===i).length+" fiche(s) sur 6 à la bonne place.",false);
   };
-  addHints(el,"p3",["C’est le même raisonnement que pour les bactéries et les antibiotiques.","D’abord la variation, ensuite la pression de sélection, enfin le résultat."]);
+  addHints(el,"p3",["Tout commence au niveau de l’ADN, tout finit au niveau de la population.","Une variation doit être héréditaire pour que sa fréquence augmente."]);
 }
 
-/* ---------- P4 : le microscope (antibiogramme réel) ---------- */
+/* ---------- P4 : le microscope (œil de vertébré / œil de pieuvre) ---------- */
+function eyeSVG(x0,vert,label){
+  // globe, cristallin, rétine, fibres nerveuses, nerf optique
+  const cx=x0+230,cy=190,r=130;
+  let fib="";
+  for(let k=-4;k<=4;k++){
+    const a=k*0.2, rx=cx+Math.cos(a)*(r-12), ry=cy+Math.sin(a)*(r-12);
+    if(vert){fib+=`<path d="M${rx-14} ${ry} Q ${cx+60} ${cy+k*6} ${cx+r-24} ${cy+40}" fill="none" stroke="#c4552f" stroke-width="2.2"/>`;}
+    else{const ox=cx+Math.cos(a)*(r+8),oy=cy+Math.sin(a)*(r+8);fib+=`<path d="M${ox} ${oy} Q ${cx+r+30} ${cy+k*8} ${cx+r+40} ${cy+40}" fill="none" stroke="#c4552f" stroke-width="2.2"/>`;}
+  }
+  let rays="";for(let k=-1;k<=1;k++)rays+=`<path d="M${x0+10} ${cy+k*40} L ${cx-r+10} ${cy+k*30}" stroke="#d2a24c" stroke-width="3" marker-end="url(#ar)"/>`;
+  const nerveY=cy+40;
+  return `<g>
+  ${rays}
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="#f6efdc" stroke="#2a1d14" stroke-width="3"/>
+  <path d="M${cx+Math.cos(-1.05)*r} ${cy+Math.sin(-1.05)*r} A ${r} ${r} 0 0 1 ${cx+Math.cos(1.05)*r} ${cy+Math.sin(1.05)*r}" fill="none" stroke="#2f7d78" stroke-width="12" ${vert?'stroke-dasharray="152 26 400"':""}/>
+  <ellipse cx="${cx-r+38}" cy="${cy}" rx="18" ry="46" fill="#cfe3ea" stroke="#2a1d14" stroke-width="2"/>
+  ${fib}
+  <path d="M${cx+r-(vert?24:-40)} ${nerveY} L ${cx+r+70} ${nerveY+10}" stroke="#c4552f" stroke-width="12" stroke-linecap="round"/>
+  <text x="${cx}" y="${cy+r+42}" text-anchor="middle" font-size="24" fill="#2a1d14" ${TXT}>${label}</text>
+  </g>`;
+}
 function p4(){
-  const R=[[370,140],[585,140],[345,805]];
-  const ALL=[[140,140],[370,140],[585,140],[800,140],[150,352],[370,350],[585,350],[805,352],[150,570],[370,575],[805,570],[150,785],[345,805],[585,785],[805,785]];
-  const el=sheet(`<h2>Le microscope</h2><p class="lead">Sous le microscope, une vraie boîte de culture : des staphylocoques étalés sur une gélose, avec 15 pastilles contenant chacune un antibiotique différent.</p>
-  <div class="tomo2"><figure><svg id="ab" viewBox="0 0 960 951" style="max-height:52vh"><image href="antibiogramme.jpg" width="960" height="951"/>
-  ${ALL.map((p,i)=>`<circle class="disc" data-i="${i}" cx="${p[0]}" cy="${p[1]}" r="42" fill="transparent" stroke="transparent" stroke-width="6" style="cursor:pointer"/>`).join("")}</svg>
-  <figcaption>Photo : Dr Graham Beards, CC BY-SA 4.0, Wikimedia Commons</figcaption></figure></div>
-  <p id="q"></p><div id="choix" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"></div><div class="bar"></div><div class="fb"></div>`);
-  let step=0,found=new Set();const q=el.querySelector("#q"),ch=el.querySelector("#choix");
-  const qs=["<b>Étape 1.</b> Autour d’une pastille, une zone claire (halo) où les bactéries n’ont pas poussé signifie que…",
-  "<b>Étape 2.</b> Clique sur les <b>trois</b> pastilles auxquelles cette souche est résistante.",
-  "<b>Étape 3.</b> Ces trois résistances s’expliquent le mieux par…"];
-  const choice=(opts,good,msg)=>{ch.innerHTML="";opts.forEach((t,i)=>{const b=document.createElement("button");b.className="btn alt";b.textContent=t;b.onclick=()=>{if(i===good){step++;fb(el,"",true);if(step===3)solve("p4",el);else draw();}else fb(el,msg,false);};ch.appendChild(b);});};
-  const draw=()=>{q.innerHTML=qs[step]+(step===1?` (${found.size}/3)`:"");ch.innerHTML="";
-    if(step===0)choice(["… l’antibiotique a tué les bactéries","… les bactéries résistent à l’antibiotique"],0,"Non : là où l’antibiotique agit, les bactéries ne poussent pas.");
-    if(step===2)choice(["… des mutations apparues au hasard, puis sélectionnées par l’usage des antibiotiques","… les bactéries se sont adaptées volontairement aux antibiotiques","… l’antibiotique a provoqué les mutations de résistance"],0,"Non : cette explication est finaliste ou fausse. Pense hasard puis sélection.");};
+  const el=sheet(`<h2>Le microscope</h2><p class="lead">Sous le microscope, deux coupes d’yeux schématisées : un œil de vertébré et un œil de pieuvre. Leurs yeux se ressemblent beaucoup, mais ils ont été construits au cours d’histoires évolutives indépendantes.</p>
+  <div class="tomo2"><figure><svg id="ey" viewBox="0 0 1000 420" style="max-height:46vh;background:#fffaf0">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#d2a24c"/></marker></defs>
+  ${eyeSVG(0,true,"Œil de vertébré")}${eyeSVG(500,false,"Œil de pieuvre")}
+  <circle class="z" id="zt" cx="${230+130-6}" cy="230" r="26" fill="transparent" style="cursor:pointer"/>
+  <rect class="z" id="zo" x="0" y="0" width="1000" height="420" fill="transparent" style="pointer-events:none"/>
+  </svg><figcaption>Lumière en jaune · rétine en vert · fibres nerveuses et nerf optique en rouge · cristallin en bleu</figcaption></figure></div>
+  <p id="q"></p><div id="choix" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div><div class="bar"></div><div class="fb"></div>`);
+  let step=0;const q=el.querySelector("#q"),ch=el.querySelector("#choix");
+  const qs=["<b>Étape 1.</b> Sur l’œil de vertébré, clique à l’endroit où aucune image ne peut se former : la tache aveugle.",
+  "<b>Étape 2.</b> Pourquoi l’œil de pieuvre n’a-t-il pas de tache aveugle ?",
+  "<b>Étape 3.</b> Que montre cette comparaison ?"];
+  const choice=(opts,good,msg)=>{ch.innerHTML="";opts.forEach((t,i)=>{const b=document.createElement("button");b.className="btn alt";b.style.textAlign="left";b.textContent=t;b.onclick=()=>{if(i===good){step++;fb(el,"",true);if(step===3)solve("p4",el);else draw();}else fb(el,msg,false);};ch.appendChild(b);});};
+  const draw=()=>{q.innerHTML=qs[step];ch.innerHTML="";
+    if(step===1)choice(["Ses fibres nerveuses passent derrière la rétine : son œil s’est construit au cours d’une autre histoire évolutive.","Son œil a été mieux conçu, pour qu’elle voie mieux.","La pieuvre avait besoin de mieux voir, alors son œil s’est amélioré."],0,"Non : cette réponse est finaliste. Regarde où passent les fibres nerveuses.");
+    if(step===2)choice(["Une structure s’explique par l’histoire évolutive dont elle hérite, pas par une conception parfaite.","L’œil des vertébrés est une erreur qui sera corrigée par l’évolution.","Les vertébrés voient moins bien que les pieuvres, donc ils sont moins évolués."],0,"Non : l’évolution n’a pas de but et ne « corrige » rien. Pense à l’héritage des ancêtres.");};
   draw();
-  el.querySelector("#ab").addEventListener("click",e=>{
-    const c=e.target.closest(".disc");
-    if(step===0)return fb(el,"Réponds d’abord à l’étape 1.",false);
-    if(step!==1||!c)return;
-    const p=ALL[+c.dataset.i],isR=R.some(r=>r[0]===p[0]&&r[1]===p[1]);
-    if(isR){c.setAttribute("stroke","#7fbf72");found.add(c.dataset.i);fb(el,"",true);if(found.size===3){step=2;}draw();}
-    else fb(el,"Il y a un halo autour de cette pastille : la souche y est sensible.",false);
+  el.querySelector("#ey").addEventListener("click",e=>{
+    if(step!==0)return;
+    if(e.target.id==="zt"){step=1;fb(el,"",true);draw();}
+    else fb(el,"Cherche l’endroit où les fibres nerveuses traversent la rétine pour sortir de l’œil.",false);
   });
-  addHints(el,"p4",["Résistante = les bactéries poussent jusqu’au contact de la pastille, sans halo.","Deux pastilles sans halo sont sur la ligne du haut, une sur la ligne du bas."]);
+  addHints(el,"p4",["La tache aveugle se trouve là où le nerf optique sort de l’œil : à cet endroit, il n’y a pas de récepteurs.","Chez la pieuvre, les fibres partent par l’arrière de la rétine, qui n’est donc jamais percée."]);
 }
 
-/* ---------- P5 : le tableau noir (associations) ---------- */
+/* ---------- P5 : le tableau noir (situation → concept) ---------- */
 function p5(){
-  const P=[["Des staphylocoques résistants à la pénicilline sont observés dès 1940, avant sa mise sur le marché en 1943.","La variation existait avant la pression de sélection."],
-  ["Omicron devient majoritaire en quelques semaines dans une population largement immunisée.","L’immunité favorise les variants qui lui échappent."],
-  ["Tous les bananiers Cavendish sont sensibles au champignon TR4.","Sans diversité génétique, une population ne peut pas s’adapter."],
-  ["Chez les vertébrés, les fibres nerveuses passent devant la rétine et créent une tache aveugle.","Certaines structures s’expliquent par l’histoire évolutive plus que par leur fonction."],
-  ["Les amarantes résistantes transmettent à leurs graines leurs copies supplémentaires du gène.","Le caractère sélectionné est héréditaire : sa fréquence augmente au fil des générations."]];
+  const P=[["Chez les vertébrés, les fibres nerveuses passent devant la rétine, ce qui crée une tache aveugle.","Histoire évolutive"],
+  ["Des couleurs vives attirent les partenaires sexuels, mais aussi les prédateurs.","Compromis"],
+  ["Deux populations d’une même espèce, séparées par un événement imprévu, évoluent différemment.","Contingence"],
+  ["Une mutation de résistance est déjà présente chez quelques bactéries avant l’usage de l’antibiotique.","Hasard de la variation"],
+  ["En quelques générations, les individus porteurs d’un caractère avantageux deviennent majoritaires.","Sélection naturelle"]];
   const opts=[3,0,4,1,2].map(i=>P[i][1]);
-  const el=sheet(`<h2>Le tableau noir</h2><p class="lead">La moitié du tableau a été effacée. Associe chaque observation à la conclusion qui s’en déduit.</p>
+  const el=sheet(`<h2>Le tableau noir</h2><p class="lead">La moitié du tableau a été effacée. Associe chaque situation au concept de l’évolution qu’elle illustre.</p>
   <div class="mt">${P.map((p,i)=>`<div class="o">${p[0]}</div><select data-i="${i}"><option value="">Choisir…</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select>`).join("")}</div>
   <div class="bar"><button class="btn go" id="chk">Valider</button></div><div class="fb"></div>`);
   el.querySelector("#chk").onclick=()=>{
@@ -227,7 +247,7 @@ function p5(){
     if(vide)return fb(el,"Il reste des associations à faire.",false);
     if(n===5)solve("p5",el);else fb(el,n+" association(s) sur 5 correcte(s).",false);
   };
-  addHints(el,"p5",["Chaque conclusion n’est utilisée qu’une fois.","Repère le mot-clé de chaque observation : « avant », « en quelques semaines », « tous », « devant la rétine », « transmettent »."]);
+  addHints(el,"p5",["Chaque concept n’est utilisé qu’une fois.","« Déjà présente avant » : c’est le hasard ; « deviennent majoritaires » : c’est la sélection ; « mais aussi » : c’est un compromis."]);
 }
 
 /* ---------- la porte ---------- */
@@ -250,9 +270,10 @@ function finale(){
   sheet(`<h2>Vous êtes sortis</h2><p class="lead">Équipe ${esc(S.equipe)}</p><div class="endt">${fmt(elapsed())}</div>
   <p>${S.indices} indice(s) utilisé(s), ${S.indices*PENALITE_MIN} min de pénalité incluses.</p>
   <h2 style="font-size:1.3rem;margin-top:18px">À retenir du chapitre</h2><ul class="keys">
-  <li>Hasard, variation, sélection naturelle et adaptation expliquent l’origine des structures anatomiques ; certaines s’expliquent davantage par l’histoire évolutive que par leur fonction.</li>
-  <li>L’évolution rapide des micro-organismes oblige à adapter la prophylaxie, les vaccins et les antibiotiques.</li>
-  <li>Les pratiques agricoles modifient la biodiversité et son évolution.</li></ul>
+  <li>Des variations apparaissent au hasard ; la sélection naturelle trie celles qui sont avantageuses dans un milieu donné : la population évolue.</li>
+  <li>Les êtres vivants sont le produit d’une histoire évolutive faite de hasard, de contingence et de compromis : certaines structures s’expliquent par cet héritage plus que par leur fonction.</li>
+  <li>L’évolution n’a pas de but : une explication finaliste n’est pas scientifique.</li>
+  <li>Ces concepts éclairent aussi la médecine et l’agriculture (antibiotiques, vaccins, pesticides).</li></ul>
   <div class="bar"><button class="btn" onclick="window.print()">Imprimer</button><button class="btn alt" id="again">Nouvelle partie</button></div>`,{noclose:true});
   document.querySelector("#again").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){};S=null;closeSheet();render();};
 }
