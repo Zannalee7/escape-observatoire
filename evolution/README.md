@@ -1,6 +1,6 @@
 # Le laboratoire du naturaliste — escape game de révision
 
-Escape game de révision (enseignement scientifique, terminale) sur les grands concepts de l’évolution.
+Escape game de révision (enseignement scientifique, terminale) sur le chapitre « L’évolution comme grille de lecture du monde ».
 Cinq énigmes cachées dans le laboratoire donnent les cinq chiffres du code de la porte. Un indice coûte 2 minutes.
 
-Décor généré avec Canva.
+Décor généré avec Canva ; schémas de l’œil et de la rétine repris du diaporama du chapitre.

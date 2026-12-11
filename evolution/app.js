@@ -100,23 +100,21 @@ function openObject(id){
   ({p1,p2,p3,p4,p5})[id]();
 }
 
-/* ---------- P1 : l'armoire à bocaux (tri des concepts) ---------- */
+/* ---------- P1 : l'armoire à bocaux (structures surprenantes) ---------- */
 function p1(){
   const cards=shuffle([
-    {id:"a",n:"Les mutations apparaissent sans aucun lien avec les besoins de l’organisme.",z:"va"},
-    {id:"b",n:"Dans une population, les individus ne sont pas tous génétiquement identiques.",z:"va"},
-    {id:"c",n:"Une nouvelle version d’un gène apparaît lors d’une erreur de copie de l’ADN.",z:"va"},
-    {id:"d",n:"Les individus porteurs d’un caractère avantageux dans leur milieu laissent plus de descendants.",z:"se"},
-    {id:"e",n:"Le milieu trie les variations qui existent déjà.",z:"se"},
-    {id:"f",n:"Au fil des générations, la fréquence d’un caractère avantageux augmente.",z:"se"},
-    {id:"g",n:"Une structure se construit à partir de celle héritée des ancêtres, jamais à partir de rien.",z:"hi"},
-    {id:"h",n:"Un événement imprévisible (catastrophe, isolement) peut changer le devenir d’une population.",z:"hi"},
-    {id:"i",n:"Rejouée depuis le début, l’histoire du vivant ne donnerait pas le même résultat.",z:"hi"},
-    {id:"j",n:"Un caractère peut être avantageux pour une fonction et désavantageux pour une autre.",z:"co"},
-    {id:"k",n:"Un organe n’est pas parfait : il fonctionne « assez bien » malgré des contraintes opposées.",z:"co"},
+    {id:"a",n:"Le nerf de la voix descend sous la crosse de l’aorte avant de remonter vers le larynx.",z:"hi"},
+    {id:"b",n:"Chez la girafe, ce détour du nerf atteint plusieurs mètres.",z:"hi"},
+    {id:"c",n:"Chez les vertébrés, la rétine est montée « à l’envers » : la lumière traverse les neurones.",z:"hi"},
+    {id:"d",n:"Le bassin humain permet la marche debout mais rend l’accouchement difficile.",z:"co"},
+    {id:"e",n:"La roue du paon attire les femelles mais le rend plus visible des prédateurs.",z:"co"},
+    {id:"f",n:"Les dents de sagesse manquent de plus en plus souvent.",z:"re"},
+    {id:"g",n:"Le tétra des grottes, dans le noir, a perdu ses yeux.",z:"re"},
+    {id:"h",n:"Les ancêtres nocturnes des mammifères ont perdu deux types de cônes.",z:"re"},
+    {id:"i",n:"Les hommes ont des tétons, alors qu’ils ne servent à rien.",z:"em"},
   ]);
-  const zones=[["va","Hasard et variation","z1"],["se","Sélection naturelle","z2"],["hi","Histoire évolutive et contingence","z3"],["co","Compromis","z4"]];
-  const el=sheet(`<h2>L’armoire à bocaux</h2><p class="lead">Le naturaliste classait ses idées dans quatre bocaux, un par grand concept de l’évolution. Les fiches sont tombées : range chacune dans le bon bocal (glisse-la, ou clique sur la fiche puis sur le bocal).</p>
+  const zones=[["hi","Contrainte historique : héritage d’un ancêtre","z1"],["co","Compromis entre deux pressions de sélection","z2"],["re","Régression d’un caractère peu utile ou coûteux","z3"],["em","Contrainte de construction de l’embryon","z4"]];
+  const el=sheet(`<h2>L’armoire à bocaux</h2><p class="lead">Le naturaliste a rangé ses bizarreries anatomiques dans quatre bocaux, selon ce qui les explique. Les étiquettes sont tombées : range chaque fiche dans le bon bocal (glisse-la, ou clique sur la fiche puis sur le bocal).</p>
   <div class="p1"><div class="cards" id="cards">${cards.map(c=>`<div class="rc" draggable="true" data-id="${c.id}"><span>${c.n}</span></div>`).join("")}</div>
   <div class="zones">${zones.map(z=>`<div class="zone ${z[2]}" data-z="${z[0]}"><h4>${z[1]}</h4></div>`).join("")}</div></div>
   <div class="bar"></div><div class="fb"></div>`);
@@ -136,21 +134,21 @@ function p1(){
     z.ondragover=e=>{e.preventDefault();z.classList.add("over");};z.ondragleave=()=>z.classList.remove("over");
     z.ondrop=e=>{e.preventDefault();z.classList.remove("over");place(e.dataTransfer.getData("text"),z);};
   });
-  addHints(el,"p1",["Hasard : ce qui crée les différences. Sélection : ce qui les trie.","La contingence, c’est le rôle de l’imprévu et de l’héritage du passé ; le compromis, c’est un équilibre entre avantages et inconvénients."]);
+  addHints(el,"p1",["Un compromis, c’est « … mais … » : un avantage et un inconvénient en même temps.","Une régression touche un caractère devenu peu utile, ou coûteux dans un nouveau milieu."]);
 }
 
 /* ---------- P2 : les dossiers (vrai / faux) ---------- */
 function p2(){
-  const T=[["L’évolution a un but : produire des êtres vivants de plus en plus parfaits.",false],
-  ["C’est la population qui évolue au fil des générations, pas l’individu au cours de sa vie.",true],
-  ["Un caractère acquis au cours de la vie, comme les muscles d’un sportif, se transmet aux descendants.",false],
-  ["Une variation n’est avantageuse que dans un milieu donné.",true],
-  ["Certaines structures anatomiques s’expliquent mieux par l’histoire évolutive que par leur fonction.",true],
-  ["La sélection naturelle crée les variations dont l’organisme a besoin.",false],
-  ["Chez des êtres vivants qui se reproduisent très vite, l’évolution peut s’observer en quelques années.",true],
-  ["Un organe imparfait est une erreur de la nature qui finira forcément par être corrigée.",false]];
+  const T=[["En science, une théorie n’est qu’une hypothèse parmi d’autres, jamais vérifiée.",false],
+  ["La théorie de l’évolution fait des prédictions qui se vérifient, comme la découverte de Tiktaalik.",true],
+  ["Les caractères acquis au cours de la vie se transmettent aux descendants.",false],
+  ["L’avantage d’un caractère dépend du milieu : il peut même s’inverser.",true],
+  ["Des yeux sont apparus indépendamment dans de nombreuses lignées animales.",true],
+  ["L’évolution rend toujours les êtres vivants plus complexes et plus performants.",false],
+  ["Le dessein intelligent est une théorie scientifique, car il explique la complexité de l’œil.",false],
+  ["Des yeux très différents utilisent des gènes hérités d’un ancêtre commun très lointain.",true]];
   const ans=T.map(()=>null);
-  const el=sheet(`<h2>Les dossiers du naturaliste</h2><p class="lead">Huit idées reçues ou vraies conclusions ont été retrouvées dans les dossiers. Juge chacune d’elles.</p>
+  const el=sheet(`<h2>Les dossiers du naturaliste</h2><p class="lead">Huit idées, vraies ou reçues, ont été retrouvées dans les dossiers. Juge chacune d’elles.</p>
   <ul class="wit" style="padding:0;margin:0">${T.map((t,i)=>`<li><div class="t">${t[0]}</div><div class="tog" data-i="${i}"><button class="v">Vrai</button><button class="f">Faux</button></div></li>`).join("")}</ul>
   <div class="bar"><button class="btn go" id="chk">Valider</button></div><div class="fb"></div>`);
   el.querySelectorAll(".tog").forEach(t=>{const i=+t.dataset.i;t.querySelectorAll("button").forEach(b=>b.onclick=()=>{ans[i]=b.classList.contains("v");t.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");});});
@@ -159,95 +157,71 @@ function p2(){
     const n=ans.filter((a,i)=>a===T[i][1]).length;
     if(n===T.length)solve("p2",el);else fb(el,n+" jugement(s) correct(s) sur 8. Relis chaque idée.",false);
   };
-  addHints(el,"p2",["Il y a exactement quatre idées fausses.","Méfie-toi des phrases qui donnent un but à l’évolution ou qui font hériter de ce qu’on a acquis pendant sa vie."]);
+  addHints(el,"p2",["Il y a exactement quatre idées fausses.","Une théorie scientifique est testable ; une croyance ne l’est pas. Et l’évolution n’a pas de but."]);
 }
 
-/* ---------- P3 : le panneau (le mécanisme général à ordonner) ---------- */
+/* ---------- P3 : le panneau (yeux actuels, du plus simple au plus complexe) ---------- */
 function p3(){
-  const E=["Lors de la réplication de l’ADN, des mutations apparaissent au hasard.",
-  "Les individus d’une population présentent donc des variations héréditaires.",
-  "Le milieu exerce une pression de sélection sur ces individus.",
-  "Ceux qui portent une variation avantageuse dans ce milieu survivent et se reproduisent davantage.",
-  "Ils transmettent cette variation à leurs descendants.",
-  "Au fil des générations, la fréquence de cette variation augmente : la population évolue."];
-  let order=[3,5,0,4,2,1];
-  const el=sheet(`<h2>Le panneau de liège</h2><p class="lead">Le naturaliste a épinglé le mécanisme général de l’évolution, valable pour tous les êtres vivants. Les fiches sont dans le désordre : remets-les dans l’ordre logique.</p>
+  // oeil4 = tache (le plus simple) ... oeil0 = œil à cristallin (le plus complexe)
+  const E=[4,3,2,1,0];
+  let order=shuffle([0,1,2,3,4]);if(order.every((k,i)=>k===i))order=[2,0,4,1,3];
+  const el=sheet(`<h2>Le panneau de liège</h2><p class="lead">Le naturaliste a épinglé des yeux d’animaux actuels. Chez les animaux d’aujourd’hui, on trouve tous les intermédiaires. Remets-les dans l’ordre, du plus simple (en haut) au plus complexe (en bas).</p>
   <ul class="ord" id="ord"></ul><div class="bar"><button class="btn go" id="chk">Valider l’ordre</button></div><div class="fb"></div>`);
-  const draw=()=>{el.querySelector("#ord").innerHTML=order.map((k,i)=>`<li><div class="arr"><button data-m="-1" data-i="${i}" aria-label="Monter">▲</button><button data-m="1" data-i="${i}" aria-label="Descendre">▼</button></div><div>${E[k]}</div></li>`).join("");
+  const draw=()=>{el.querySelector("#ord").innerHTML=order.map((k,i)=>`<li><div class="arr"><button data-m="-1" data-i="${i}" aria-label="Monter">▲</button><button data-m="1" data-i="${i}" aria-label="Descendre">▼</button></div><div><img src="oeil${E[k]}.png" alt="Œil n°${i+1}" style="height:130px;background:#fff;border-radius:50%"></div></li>`).join("");
     el.querySelectorAll(".arr button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=i+ +b.dataset.m;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];draw();});};
   draw();
+  const NOMS=["Tache de cellules sensibles à la lumière","Cupule : la tache se creuse, on perçoit d’où vient la lumière","Chambre noire : une petite ouverture donne une image","Œil refermé avec un cristallin : image nette et lumineuse","Œil complet : cornée, iris et cristallin"];
   el.querySelector("#chk").onclick=()=>{
-    if(order.every((k,i)=>k===i)){el.querySelector("#ord").innerHTML=order.map((k,i)=>`<li><div><span class="yr">${i+1}</span></div><div>${E[k]}</div></li>`).join("");solve("p3",el);}
-    else fb(el,order.filter((k,i)=>k===i).length+" fiche(s) sur 6 à la bonne place.",false);
+    if(order.every((k,i)=>k===i)){el.querySelector("#ord").innerHTML=order.map((k,i)=>`<li><div><span class="yr">${i+1}</span></div><div style="display:flex;align-items:center;gap:14px"><img src="oeil${E[k]}.png" alt="" style="height:90px;background:#fff;border-radius:50%">${NOMS[i]}</div></li>`).join("")+`<li><div></div><div><b>Chaque forme fonctionne et rend service à l’animal : environ 364 000 générations suffiraient pour passer de la tache à l’œil à cristallin.</b></div></li>`;solve("p3",el);}
+    else fb(el,order.filter((k,i)=>k===i).length+" œil (yeux) sur 5 à la bonne place.",false);
   };
-  addHints(el,"p3",["Tout commence au niveau de l’ADN, tout finit au niveau de la population.","Une variation doit être héréditaire pour que sa fréquence augmente."]);
+  addHints(el,"p3",["Au départ, une simple tache de cellules sensibles à la lumière, posée à plat.","La tache se creuse, puis se referme en ne laissant qu’une petite ouverture ; le cristallin vient en dernier."]);
 }
 
-/* ---------- P4 : le microscope (œil de vertébré / œil de pieuvre) ---------- */
-function eyeSVG(x0,vert,label){
-  // globe, cristallin, rétine, fibres nerveuses, nerf optique
-  const cx=x0+230,cy=190,r=130;
-  let fib="";
-  for(let k=-4;k<=4;k++){
-    const a=k*0.2, rx=cx+Math.cos(a)*(r-12), ry=cy+Math.sin(a)*(r-12);
-    if(vert){fib+=`<path d="M${rx-14} ${ry} Q ${cx+60} ${cy+k*6} ${cx+r-24} ${cy+40}" fill="none" stroke="#c4552f" stroke-width="2.2"/>`;}
-    else{const ox=cx+Math.cos(a)*(r+8),oy=cy+Math.sin(a)*(r+8);fib+=`<path d="M${ox} ${oy} Q ${cx+r+30} ${cy+k*8} ${cx+r+40} ${cy+40}" fill="none" stroke="#c4552f" stroke-width="2.2"/>`;}
-  }
-  let rays="";for(let k=-1;k<=1;k++)rays+=`<path d="M${x0+10} ${cy+k*40} L ${cx-r+10} ${cy+k*30}" stroke="#d2a24c" stroke-width="3" marker-end="url(#ar)"/>`;
-  const nerveY=cy+40;
-  return `<g>
-  ${rays}
-  <circle cx="${cx}" cy="${cy}" r="${r}" fill="#f6efdc" stroke="#2a1d14" stroke-width="3"/>
-  <path d="M${cx+Math.cos(-1.05)*r} ${cy+Math.sin(-1.05)*r} A ${r} ${r} 0 0 1 ${cx+Math.cos(1.05)*r} ${cy+Math.sin(1.05)*r}" fill="none" stroke="#2f7d78" stroke-width="12" ${vert?'stroke-dasharray="152 26 400"':""}/>
-  <ellipse cx="${cx-r+38}" cy="${cy}" rx="18" ry="46" fill="#cfe3ea" stroke="#2a1d14" stroke-width="2"/>
-  ${fib}
-  <path d="M${cx+r-(vert?24:-40)} ${nerveY} L ${cx+r+70} ${nerveY+10}" stroke="#c4552f" stroke-width="12" stroke-linecap="round"/>
-  <text x="${cx}" y="${cy+r+42}" text-anchor="middle" font-size="24" fill="#2a1d14" ${TXT}>${label}</text>
-  </g>`;
-}
+/* ---------- P4 : le microscope (coupe de rétine de vertébré) ---------- */
 function p4(){
-  const el=sheet(`<h2>Le microscope</h2><p class="lead">Sous le microscope, deux coupes d’yeux schématisées : un œil de vertébré et un œil de pieuvre. Leurs yeux se ressemblent beaucoup, mais ils ont été construits au cours d’histoires évolutives indépendantes.</p>
-  <div class="tomo2"><figure><svg id="ey" viewBox="0 0 1000 420" style="max-height:46vh;background:#fffaf0">
-  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#d2a24c"/></marker></defs>
-  ${eyeSVG(0,true,"Œil de vertébré")}${eyeSVG(500,false,"Œil de pieuvre")}
-  <circle class="z" id="zt" cx="${230+130-6}" cy="230" r="26" fill="transparent" style="cursor:pointer"/>
-  <rect class="z" id="zo" x="0" y="0" width="1000" height="420" fill="transparent" style="pointer-events:none"/>
-  </svg><figcaption>Lumière en jaune · rétine en vert · fibres nerveuses et nerf optique en rouge · cristallin en bleu</figcaption></figure></div>
+  const el=sheet(`<h2>Le microscope</h2><p class="lead">Sous le microscope, une coupe de la rétine d’un vertébré. La lumière arrive par le haut.</p>
+  <div class="tomo2"><figure><svg id="rt" viewBox="0 0 1024 1049" style="max-height:64vh;background:#fff"><image href="retine.jpg" width="1024" height="1049"/>
+  <rect class="z" id="zn" x="370" y="185" width="540" height="440" fill="transparent" style="cursor:pointer"/>
+  <rect class="z" id="zp" x="370" y="630" width="540" height="345" fill="transparent" style="cursor:pointer"/></svg>
+  <figcaption>Schéma de la rétine (diaporama du chapitre)</figcaption></figure></div>
   <p id="q"></p><div id="choix" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"></div><div class="bar"></div><div class="fb"></div>`);
   let step=0;const q=el.querySelector("#q"),ch=el.querySelector("#choix");
-  const qs=["<b>Étape 1.</b> Sur l’œil de vertébré, clique à l’endroit où aucune image ne peut se former : la tache aveugle.",
-  "<b>Étape 2.</b> Pourquoi l’œil de pieuvre n’a-t-il pas de tache aveugle ?",
-  "<b>Étape 3.</b> Que montre cette comparaison ?"];
-  const choice=(opts,good,msg)=>{ch.innerHTML="";opts.forEach((t,i)=>{const b=document.createElement("button");b.className="btn alt";b.style.textAlign="left";b.textContent=t;b.onclick=()=>{if(i===good){step++;fb(el,"",true);if(step===3)solve("p4",el);else draw();}else fb(el,msg,false);};ch.appendChild(b);});};
+  const qs=["<b>Étape 1.</b> Clique sur la partie de la rétine que la lumière doit traverser <b>avant</b> d’atteindre les cellules qui la captent.",
+  "<b>Étape 2.</b> Chez la pieuvre, les photorécepteurs sont devant et les nerfs derrière. Quelle est la conséquence de l’organisation des vertébrés ?",
+  "<b>Étape 3.</b> Pourquoi cette rétine « à l’envers » a-t-elle été conservée chez les vertébrés ?"];
+  const choice=(opts,good,msg)=>{ch.innerHTML="";shuffle(opts.map((t,i)=>[t,i])).forEach(([t,i])=>{const b=document.createElement("button");b.className="btn alt";b.style.textAlign="left";b.textContent=t;b.onclick=()=>{if(i===good){step++;fb(el,"",true);if(step===3)solve("p4",el);else draw();}else fb(el,msg,false);};ch.appendChild(b);});};
   const draw=()=>{q.innerHTML=qs[step];ch.innerHTML="";
-    if(step===1)choice(["Ses fibres nerveuses passent derrière la rétine : son œil s’est construit au cours d’une autre histoire évolutive.","Son œil a été mieux conçu, pour qu’elle voie mieux.","La pieuvre avait besoin de mieux voir, alors son œil s’est amélioré."],0,"Non : cette réponse est finaliste. Regarde où passent les fibres nerveuses.");
-    if(step===2)choice(["Une structure s’explique par l’histoire évolutive dont elle hérite, pas par une conception parfaite.","L’œil des vertébrés est une erreur qui sera corrigée par l’évolution.","Les vertébrés voient moins bien que les pieuvres, donc ils sont moins évolués."],0,"Non : l’évolution n’a pas de but et ne « corrige » rien. Pense à l’héritage des ancêtres.");};
+    if(step===1)choice(["Une tache aveugle, là où les fibres nerveuses traversent la rétine pour former le nerf optique.","Une meilleure vision des couleurs que chez la pieuvre.","Aucune conséquence sur la vision."],0,"Non. Regarde où partent les axones du nerf optique : ils doivent bien sortir de l’œil quelque part.");
+    if(step===2)choice(["Elle est héritée des ancêtres des vertébrés : l’évolution « bricole » à partir de l’existant, sans repartir de zéro.","Elle a été conçue ainsi pour protéger les photorécepteurs.","Elle sera corrigée par l’évolution dans quelques générations."],0,"Non : l’évolution n’a ni but ni concepteur. Pense à l’histoire évolutive.");};
   draw();
-  el.querySelector("#ey").addEventListener("click",e=>{
+  el.querySelector("#rt").addEventListener("click",e=>{
     if(step!==0)return;
-    if(e.target.id==="zt"){step=1;fb(el,"",true);draw();}
-    else fb(el,"Cherche l’endroit où les fibres nerveuses traversent la rétine pour sortir de l’œil.",false);
+    if(e.target.id==="zn"){step=1;fb(el,"",true);draw();}
+    else if(e.target.id==="zp")fb(el,"Ce sont les cellules qui captent la lumière : cherche ce qu’elle traverse avant.",false);
+    else fb(el,"Clique sur la coupe de rétine elle-même.",false);
   });
-  addHints(el,"p4",["La tache aveugle se trouve là où le nerf optique sort de l’œil : à cet endroit, il n’y a pas de récepteurs.","Chez la pieuvre, les fibres partent par l’arrière de la rétine, qui n’est donc jamais percée."]);
+  addHints(el,"p4",["Suis la flèche jaune : la lumière part du haut et descend.","Avant les cônes et les bâtonnets, la lumière traverse toutes les couches de neurones."]);
 }
 
-/* ---------- P5 : le tableau noir (situation → concept) ---------- */
+/* ---------- P5 : le tableau noir (situation → idée clé) ---------- */
 function p5(){
-  const P=[["Chez les vertébrés, les fibres nerveuses passent devant la rétine, ce qui crée une tache aveugle.","Histoire évolutive"],
-  ["Des couleurs vives attirent les partenaires sexuels, mais aussi les prédateurs.","Compromis"],
-  ["Deux populations d’une même espèce, séparées par un événement imprévu, évoluent différemment.","Contingence"],
-  ["Une mutation de résistance est déjà présente chez quelques bactéries avant l’usage de l’antibiotique.","Hasard de la variation"],
-  ["En quelques générations, les individus porteurs d’un caractère avantageux deviennent majoritaires.","Sélection naturelle"]];
-  const opts=[3,0,4,1,2].map(i=>P[i][1]);
-  const el=sheet(`<h2>Le tableau noir</h2><p class="lead">La moitié du tableau a été effacée. Associe chaque situation au concept de l’évolution qu’elle illustre.</p>
+  const P=[["Une prédiction faite dans les années 1970 se vérifie en 1981 avec la découverte du rat-taupe nu.","Une théorie scientifique est testable et prédictive."],
+  ["Des yeux sont apparus 40 à 65 fois dans des lignées différentes.","Convergence évolutive."],
+  ["Le gène Pax6 de souris fait pousser des yeux… de mouche chez la drosophile.","Des gènes hérités d’un ancêtre commun."],
+  ["Après l’interdiction du commerce de l’ivoire, avoir des défenses redevient un avantage.","L’avantage d’un caractère dépend du milieu."],
+  ["Un antibiotique tue les bactéries sensibles ; les résistantes se multiplient.","Il ne crée pas la résistance : il la sélectionne."],
+  ["Un même herbicide utilisé chaque année devient inefficace.","Plus on utilise un produit, plus on sélectionne des résistants."]];
+  const opts=shuffle(P.map(p=>p[1]));
+  const el=sheet(`<h2>Le tableau noir</h2><p class="lead">La moitié du tableau a été effacée. Associe chaque situation à l’idée clé qu’elle illustre.</p>
   <div class="mt">${P.map((p,i)=>`<div class="o">${p[0]}</div><select data-i="${i}"><option value="">Choisir…</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select>`).join("")}</div>
   <div class="bar"><button class="btn go" id="chk">Valider</button></div><div class="fb"></div>`);
   el.querySelector("#chk").onclick=()=>{
     let n=0,vide=false;el.querySelectorAll("select").forEach(s=>{const i=+s.dataset.i;s.classList.remove("good","bad");if(!s.value){vide=true;return;}if(s.value===P[i][1]){s.classList.add("good");n++;}else s.classList.add("bad");});
     if(vide)return fb(el,"Il reste des associations à faire.",false);
-    if(n===5)solve("p5",el);else fb(el,n+" association(s) sur 5 correcte(s).",false);
+    if(n===P.length)solve("p5",el);else fb(el,n+" association(s) sur 6 correcte(s).",false);
   };
-  addHints(el,"p5",["Chaque concept n’est utilisé qu’une fois.","« Déjà présente avant » : c’est le hasard ; « deviennent majoritaires » : c’est la sélection ; « mais aussi » : c’est un compromis."]);
+  addHints(el,"p5",["Chaque idée clé n’est utilisée qu’une fois.","Deux situations parlent de résistance : l’une vient de la santé, l’autre de l’agriculture."]);
 }
 
 /* ---------- la porte ---------- */
@@ -270,10 +244,11 @@ function finale(){
   sheet(`<h2>Vous êtes sortis</h2><p class="lead">Équipe ${esc(S.equipe)}</p><div class="endt">${fmt(elapsed())}</div>
   <p>${S.indices} indice(s) utilisé(s), ${S.indices*PENALITE_MIN} min de pénalité incluses.</p>
   <h2 style="font-size:1.3rem;margin-top:18px">À retenir du chapitre</h2><ul class="keys">
-  <li>Des variations apparaissent au hasard ; la sélection naturelle trie celles qui sont avantageuses dans un milieu donné : la population évolue.</li>
-  <li>Les êtres vivants sont le produit d’une histoire évolutive faite de hasard, de contingence et de compromis : certaines structures s’expliquent par cet héritage plus que par leur fonction.</li>
-  <li>L’évolution n’a pas de but : une explication finaliste n’est pas scientifique.</li>
-  <li>Ces concepts éclairent aussi la médecine et l’agriculture (antibiotiques, vaccins, pesticides).</li></ul>
+  <li>Une théorie scientifique repose sur des faits, est testable et fait des prédictions qui se vérifient.</li>
+  <li>La théorie de l’évolution explique le vivant par le hasard des mutations, la variation, la sélection naturelle (et sexuelle) et l’adaptation.</li>
+  <li>Un organe complexe comme l’œil s’est construit par petites étapes, chacune utile ; les espèces actuelles en montrent les intermédiaires.</li>
+  <li>L’anatomie résulte d’une histoire faite d’adaptations, de hasard et de compromis : certaines structures s’expliquent par l’histoire évolutive plus que par leur fonction.</li>
+  <li>Antibiotiques, vaccins et pesticides exercent une pression de sélection qui favorise les résistants : il faut sans cesse adapter nos stratégies.</li></ul>
   <div class="bar"><button class="btn" onclick="window.print()">Imprimer</button><button class="btn alt" id="again">Nouvelle partie</button></div>`,{noclose:true});
   document.querySelector("#again").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){};S=null;closeSheet();render();};
 }
